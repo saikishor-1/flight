@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: skybook-flight-booking
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn backend.wsgi"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skybook-db
+          property: connectionString
+
+databases:
+  - name: skybook-db
+    plan: free

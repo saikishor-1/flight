@@ -1,0 +1,284 @@
+.confirmation-page {
+    padding-bottom: 60px;
+}
+
+.confirmation-card {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.success-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.success-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--success), #16a34a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.4);
+    animation: successBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes successBounce {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.success-header p {
+    color: var(--text-secondary);
+}
+
+/* Ticket */
+.ticket {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+}
+
+.ticket-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+}
+
+.ticket-ref {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-family: monospace;
+}
+
+.ticket-divider {
+    position: relative;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+}
+
+.ticket-circle {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+}
+
+.ticket-circle.left {
+    left: -10px;
+}
+
+.ticket-circle.right {
+    right: -10px;
+}
+
+.ticket-dashes {
+    position: absolute;
+    inset: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.ticket-flight {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 24px;
+}
+
+.ticket-airport {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.text-right {
+    align-items: flex-end;
+}
+
+.ticket-time {
+    font-size: 32px;
+    font-weight: 900;
+    color: white;
+}
+
+.ticket-code {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent-light);
+}
+
+.ticket-city {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.ticket-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.ticket-middle {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ticket-airline {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.ticket-duration {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.duration-line {
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.ticket-fnumber {
+    font-size: 12px;
+    font-weight: 700;
+    font-family: monospace;
+    color: var(--text-muted);
+}
+
+.ticket-passengers {
+    padding: 20px 24px;
+}
+
+.tp-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.passengers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.passenger-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.p-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ticket-payment {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tp-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.tp-row span {
+    color: var(--text-secondary);
+}
+
+.tp-row strong {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.tp-row code {
+    font-family: monospace;
+    font-size: 13px;
+    color: var(--accent-light);
+}
+
+.confirmation-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+@media print {
+
+    .navbar,
+    .confirmation-actions,
+    .btn {
+        display: none !important;
+    }
+
+    .ticket {
+        border: 2px solid #333;
+    }
+}
+
+@media (max-width: 600px) {
+    .confirmation-card {
+        padding: 20px 16px;
+    }
+
+    .ticket-time {
+        font-size: 24px;
+    }
+
+    .ticket-flight {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 8px;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+}
